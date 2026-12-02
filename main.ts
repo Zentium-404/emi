@@ -4,6 +4,7 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 const name = readdirSync(inputDir)[0];
+const outName = (name.endsWith('.in') ? name.slice(0, -3) : name) + '.out';
 const b = readFileSync(inputDir + '/' + name);
 const view = new Uint8Array(b.buffer, b.byteOffset, b.length);
 const U = view;
@@ -45,6 +46,6 @@ if (count === 0) {
 }
 
 writeFileSync(
-  outputDir + '/' + name,
+  outputDir + '/' + outName,
   String(count) + '\n' + String(sum) + '\n' + String(min) + '\n' + String(max) + '\n',
 );
